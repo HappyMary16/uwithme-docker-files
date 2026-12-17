@@ -61,9 +61,6 @@ services:
 
       TEST_SYSTEM_DB_USER: ${TEST_SYSTEM_DB_USER}
       TEST_SYSTEM_DB_PASSWORD: ${TEST_SYSTEM_DB_PASSWORD}
-
-      BOT_DB_USER: ${BOT_DB_USER}
-      BOT_DB_PASSWORD: ${BOT_DB_PASSWORD}
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\""]
       interval: 5s
@@ -108,7 +105,6 @@ services:
       UWITHME_KEYCLOAK_HOST: ${KEYCLOAK_HOST}
       UWITHME_KEYCLOAK_REALM: KhPI
       UWITHME_KEYCLOAK_SECRET: ${U_WITH_ME_SERVICE_KEYCLOAK_SECRET}
-      UWITHME_BOT_URL: http://uwithme-bot:8010
     depends_on:
       uwithme-postgres:
         condition: service_healthy
@@ -122,7 +118,6 @@ services:
       UWITHME_KEYCLOAK_HOST: ${KEYCLOAK_HOST}
       UWITHME_KEYCLOAK_REALM: KhPI
       UWITHME_TESTSYSTEM_URL: ${TEST_SYSTEM_UI_HOST}
-      UWITHME_BOT_NAME: ${BOT_BOT_NAME}
 
   uwithme-tests-service:
     image: ghcr.io/misha999777/uwithme-tests-service/uwithme-tests-service:latest
@@ -144,24 +139,3 @@ services:
     image: ghcr.io/misha999777/uwithme-tests-ui/uwithme-tests-ui:latest
     container_name: uwithme-tests-ui
     restart: always
-
-  # Polls Telegram for updates, so it needs no public host
-  uwithme-bot:
-    image: ghcr.io/misha999777/uwithme-bot/uwithme-bot:latest
-    container_name: uwithme-bot
-    restart: always
-    environment:
-      SSL_ENABLED: ${SSL_ENABLED}
-      UNIBOT_JDBC_URL: jdbc:postgresql://uwithme-postgres/unibot
-      UNIBOT_JDBC_USERNAME: ${BOT_DB_USER}
-      UNIBOT_JDBC_PASSWORD: ${BOT_DB_PASSWORD}
-      UNIBOT_BOT_NAME: ${BOT_BOT_NAME}
-      UNIBOT_BOT_KEY: ${BOT_BOT_KEY}
-      UNIBOT_KEYCLOAK_HOST: ${KEYCLOAK_HOST}
-      UNIBOT_KEYCLOAK_REALM: KhPI
-      UNIBOT_KEYCLOAK_SECRET: ${BOT_KEYCLOAK_SECRET}
-      UNIBOT_UWITHME_SERVICE_URL: http://uwithme-service:8081
-      UNIBOT_UWITHME_UI_HOST: ${U_WITH_ME_UI_HOST}
-    depends_on:
-      uwithme-postgres:
-        condition: service_healthy

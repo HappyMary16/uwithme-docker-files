@@ -42,14 +42,6 @@
   },
   "users": [
     {
-      "username": "service-account-uwm-bot",
-      "enabled": true,
-      "serviceAccountClientId": "uwm-bot",
-      "realmRoles": [
-        "ROLE_SERVICE"
-      ]
-    },
-    {
       "username": "service-account-uwm-service",
       "enabled": true,
       "serviceAccountClientId": "uwm-service",
@@ -147,23 +139,6 @@
     }
   ],
   "clients": [
-    {
-      "clientId": "uwm-bot",
-      "enabled": true,
-      "clientAuthenticatorType": "client-secret",
-      "secret": "cxEUxcYWl8R2tuHVCgqsfLWsi6DGJO4j",
-      "redirectUris": [
-        "*"
-      ],
-      "webOrigins": [
-        "*"
-      ],
-      "serviceAccountsEnabled": true,
-      "authorizationServicesEnabled": true,
-      "publicClient": false,
-      "frontchannelLogout": true,
-      "protocol": "openid-connect"
-    },
     {
       "clientId": "uwm-service",
       "enabled": true,

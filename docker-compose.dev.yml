@@ -55,9 +55,6 @@ services:
 
       TEST_SYSTEM_DB_USER: ${TEST_SYSTEM_DB_USER}
       TEST_SYSTEM_DB_PASSWORD: ${TEST_SYSTEM_DB_PASSWORD}
-
-      BOT_DB_USER: ${BOT_DB_USER}
-      BOT_DB_PASSWORD: ${BOT_DB_PASSWORD}
     ports:
       - "5432:5432"
     healthcheck:
